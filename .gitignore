@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDEs
+.vscode/
+.idea/
+
+# Dataset Output
+datasets/
+datasets_ab/
+*.jpg
+*.png
+*.tif
+*.tiff
+
+# OS
+.DS_Store
+Thumbs.db
