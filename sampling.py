@@ -36,10 +36,16 @@ resp = urllib.request.urlopen(image_url)
 image_data = np.asarray(bytearray(resp.read()), dtype="uint8")
 image = cv2.imdecode(image_data, cv2.IMREAD_COLOR)
 
+import sys
+
 # Define the patch size, number of samples, and stride
 patch_size = (650, 650)
 num_samples = 73
+if len(sys.argv) > 1:
+    num_samples = int(sys.argv[1])
 rotation_step = 5
+if len(sys.argv) > 2:
+    rotation_step = int(sys.argv[2])
 # 
 stride = max(patch_size[0]//10, patch_size[1]//10)
 

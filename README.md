@@ -37,12 +37,37 @@ sem-dataset-gen/
     ```
 
 2.  **Set up the environment**:
-    It is recommended to use Conda.
+    It is recommended to use Conda to manage the environment.
+
+    **Option 1: Using Conda (Recommended)**
+    ```bash
+    # Create a new conda environment with Python 3.9
+    conda create -n sem_env python=3.9
+    
+    # Activate the environment
+    conda activate sem_env
+    
+    # Install dependencies
+    pip install -r requirements.txt
+    ```
+
+    **Option 2: Manual Installation**
+    If you prefer to install packages manually:
     ```bash
     conda create -n sem_env python=3.9
     conda activate sem_env
     pip install numpy opencv-python matplotlib Pillow
     ```
+
+## Testing
+
+To run a quick test of the pipeline with a smaller dataset (20 samples), use the test script:
+
+```bash
+python test_pipeline.py
+```
+
+This is useful for verifying that the environment and dependencies are set up correctly without generating the full dataset.
 
 ## Usage
 

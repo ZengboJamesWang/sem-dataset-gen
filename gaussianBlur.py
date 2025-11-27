@@ -35,31 +35,31 @@ for i, filename in enumerate(file_list):
     # Apply Gaussian blur filter
     blurred_image = image.filter(ImageFilter.GaussianBlur(radius=10))
 
-    # Create a figure with two subplots
-    fig, axes = plt.subplots(1, 2, figsize=(10, 5))
-
-    # Display the original image
-    axes[0].imshow(image)
-    axes[0].set_title("Original Image")
-
-    # Display the blurred image
-    axes[1].imshow(blurred_image)
-    axes[1].set_title("Blurred Image")
-
-    # Remove the axis labels
-    for ax in axes:
-        ax.axis("off")
-
     # Display the current file being processed
     print(f"Processing file {i + 1}/{len(file_list)}: {filename}")
 
-    # Adjust the spacing between subplots
-    plt.tight_layout()
-
     # Show the figure for the first ten images
     if i < max_display_count:
+        # Create a figure with two subplots
+        fig, axes = plt.subplots(1, 2, figsize=(10, 5))
+
+        # Display the original image
+        axes[0].imshow(image)
+        axes[0].set_title("Original Image")
+
+        # Display the blurred image
+        axes[1].imshow(blurred_image)
+        axes[1].set_title("Blurred Image")
+
+        # Remove the axis labels
+        for ax in axes:
+            ax.axis("off")
+
+        # Adjust the spacing between subplots
+        plt.tight_layout()
+        
         # plt.show()
-        pass
+        plt.close(fig) # Explicitly close the figure to free memory
 
     # Save the blurred image with a modified filename
     output_filename = filename.replace('.a.jpg', '.b.jpg')
